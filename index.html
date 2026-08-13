@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Hacker House Goa 2026 — Builder ID Card Generator</title>
+  <meta name="description" content="Generate your custom Hacker House Goa 2026 Builder ID Pass. Upload photo, customize name & role, and share with #FrameInGoa.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">HH</div>
+        <div class="brand-text">
+          <span class="brand-title">Hacker House Goa</span>
+          <span class="brand-sub">2026 Builder Pass</span>
+        </div>
+      </div>
+
+      <!-- Step Indicator -->
+      <div class="step-indicator" id="stepIndicator" aria-label="Wizard Steps">
+        <div class="step-dot active" data-step="1" title="Upload Photo">
+          <span class="dot-num">1</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-dot" data-step="2" title="Personal Details">
+          <span class="dot-num">2</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-dot" data-step="3" title="Export Pass">
+          <span class="dot-num">3</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Event Info Banner -->
+  <div class="event-banner">
+    <span>🌴 GOA, INDIA</span>
+    <span class="banner-dot">•</span>
+    <span>OCTOBER 28–31, 2026</span>
+    <span class="banner-dot">•</span>
+    <span class="hashtag">#FRAMEINGOA</span>
+  </div>
+
+  <main class="main-container">
+
+    <!-- STEP 1: UPLOAD PHOTO -->
+    <section class="wizard-step active" id="step1">
+      <div class="step-header">
+        <h1 class="hero-title">Add Your Photo</h1>
+        <p class="hero-subtitle">Upload a clear headshot or avatar for your Hacker House Goa pass.</p>
+      </div>
+
+      <div class="upload-area-container">
+        <!-- Interactive Preview Box -->
+        <div class="poster-preview-card" id="uploadDropzone" tabIndex="0" role="button" aria-label="Upload photo dropzone">
+          <input type="file" id="fileInput" accept="image/*" class="visually-hidden">
+          <canvas id="uploadCanvas" width="1024" height="1536"></canvas>
+          <div class="drag-overlay" id="dragOverlay">
+            <span class="drag-icon">📁</span>
+            <span>Drop image here</span>
+          </div>
+        </div>
+
+        <!-- Sample Avatars -->
+        <div class="preset-section">
+          <span class="preset-label">Or choose a preset avatar:</span>
+          <div class="preset-grid">
+            <button type="button" class="preset-btn" data-avatar="builder" title="Tech Builder">🧑‍💻</button>
+            <button type="button" class="preset-btn" data-avatar="ai" title="AI Researcher">🤖</button>
+            <button type="button" class="preset-btn" data-avatar="hacker" title="Cyber Hacker">⚡</button>
+            <button type="button" class="preset-btn" data-avatar="designer" title="UI Designer">🎨</button>
+          </div>
+        </div>
+
+        <!-- Photo Controls (Zoom / Adjust) -->
+        <div class="photo-controls" id="photoControls" style="display: none;">
+          <div class="control-group">
+            <label for="zoomSlider">Zoom Photo</label>
+            <input type="range" id="zoomSlider" min="0.5" max="2.5" step="0.05" value="1">
+          </div>
+          <div class="control-buttons">
+            <button type="button" class="btn-sm" id="resetPhotoBtn">Reset Position</button>
+            <button type="button" class="btn-sm" id="changePhotoBtn">Change Image</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-footer">
+        <button type="button" class="btn btn-primary btn-block" id="toStep2" disabled>
+          Continue to Details →
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 2: DETAILS & LIVE PREVIEW -->
+    <section class="wizard-step" id="step2">
+      <div class="step-header">
+        <h1 class="hero-title">Your Details</h1>
+        <p class="hero-subtitle">Type your info below — see your ID card update in real-time!</p>
+      </div>
+
+      <div class="details-layout">
+        <!-- Live ID Card Preview -->
+        <div class="live-preview-container">
+          <div class="preview-card-wrapper">
+            <canvas id="previewCanvas" width="1024" height="1536"></canvas>
+          </div>
+          <span class="preview-badge">Live Canvas Preview</span>
+        </div>
+
+        <!-- Input Form -->
+        <div class="form-container">
+
+          <!-- Badge Role Type -->
+          <div class="form-group">
+            <label>Badge Role</label>
+            <div class="badge-role-pills" id="rolePills">
+              <button type="button" class="pill-btn active" data-role-type="BUILDER">BUILDER</button>
+              <button type="button" class="pill-btn" data-role-type="SPEAKER">SPEAKER</button>
+              <button type="button" class="pill-btn" data-role-type="MENTOR">MENTOR</button>
+              <button type="button" class="pill-btn" data-role-type="SPONSOR">SPONSOR</button>
+            </div>
+          </div>
+
+          <!-- Name Input -->
+          <div class="form-group">
+            <label for="nameInput">Full Name <span class="req">*</span></label>
+            <input type="text" id="nameInput" placeholder="e.g. Jagmohan Palo" maxlength="28" autocomplete="name">
+            <div class="input-error" id="nameError">Please enter your name</div>
+          </div>
+
+          <!-- Role / Stack Input -->
+          <div class="form-group">
+            <label for="stackInput">Role / Tech Stack</label>
+            <input type="text" id="stackInput" placeholder="e.g. Full-Stack • AI / Web3" maxlength="32">
+          </div>
+
+          <!-- Social Handle / Team -->
+          <div class="form-group">
+            <label for="socialInput">X (Twitter) Handle or Team</label>
+            <div class="social-input-wrap">
+              <span class="social-prefix">@</span>
+              <input type="text" id="socialInput" placeholder="username" maxlength="20">
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="action-footer step-nav-buttons">
+        <button type="button" class="btn btn-ghost" id="toStep1From2">← Back</button>
+        <button type="button" class="btn btn-primary" id="toStep3">Generate My Pass →</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: FINAL CARD & EXPORT -->
+    <section class="wizard-step" id="step3">
+      <div class="step-header">
+        <h1 class="hero-title">Your Pass is Ready!</h1>
+        <p class="hero-subtitle">Download your official Builder ID Pass or post it on X with #FrameInGoa.</p>
+      </div>
+
+      <div class="final-card-container">
+        <div class="card-glow-frame">
+          <canvas id="resultCanvas" width="1024" height="1536"></canvas>
+        </div>
+      </div>
+
+      <!-- Export Actions -->
+      <div class="export-actions">
+        <button type="button" class="btn btn-primary btn-lg" id="downloadBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Pass (PNG)
+        </button>
+
+        <button type="button" class="btn btn-secondary btn-lg" id="shareTwitterBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          Share on X
+        </button>
+
+        <button type="button" class="btn btn-outline" id="copyImageBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy Image
+        </button>
+      </div>
+
+      <div class="action-footer secondary-nav">
+        <button type="button" class="btn btn-ghost" id="toStep2From3">← Edit Details</button>
+        <button type="button" class="btn btn-ghost" id="startOverBtn">🔄 Create Another</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Feedback -->
+  <div class="toast-notification" id="toast">Card downloaded successfully!</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
